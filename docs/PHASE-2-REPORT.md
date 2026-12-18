@@ -9,8 +9,10 @@
 - `tests/auth.test.ts`, `tests/architecture.test.ts`: SQLite/account and Electron-boundary tests.
 - `package.json` / `package-lock.json`: Electron 45, native dependency rebuild scripts and updated build tooling. `better-sqlite3` was upgraded to 13.2.0 to support the Electron 45 ABI.
 - `docs/ARCHITECTURE.md` revised to distinguish implemented tables/channels from planned ones.
-- `.github/workflows/windows-installer.yml`: Windows x64 workflow for type-checking, tests, application build, NSIS packaging, and setup-artifact upload.
-- `INSTALLATION.md`: documents the CI artifact route and distinguishes packaging success from manual Windows acceptance testing.
+- `.github/workflows/windows-installer.yml`: Windows CI checks only; it does not emit an unsigned setup executable.
+- `.github/workflows/release-windows-signed.yml`: tag-gated signed release pipeline requiring a protected signing environment; no release tag was created.
+- `INSTALLATION.md`: distinguishes the earlier unsigned 0.1.0 installer from the unreleased 0.1.1 signing preparation.
+- `SECURITY.md`, `.gitignore`, and `docs/WINDOWS-RELEASE-0.1.1.md`: document certificate secrecy, prevent common PFX/P12 files from being committed, and define release/acceptance checks.
 
 ## Functions working
 - The first household administrator can register locally; the current implementation intentionally permits one administrator account per local installation.
@@ -32,3 +34,13 @@ Password reset, second parent account, role-based permissions, data backup, hous
 
 ## Next step
 Implement family profile and device data model plus truthful local network/gateway discovery contracts. Do not claim network controls until a compatible authorized gateway confirms enforcement. Resolve the remaining moderate packaging advisories before a production release.
+
+## FamilyGuard DZ 0.1.1 release preparation (not released)
+
+- `package.json` and `package-lock.json` version metadata are staged at `0.1.1`; no `v0.1.1` tag, signed installer, or GitHub Release has been created.
+- Windows signing is fail-closed (`forceCodeSigning`); Electron Builder is configured for Authenticode signatures on EXE files and additional `.dll` / `.node` files, SHA-256 signing, and RFC 3161 timestamping.
+- The signed workflow validates the protected PFX secret and Code Signing EKU, checks x64 PE architecture, verifies Authenticode status/timestamp/consistent signer for the installer and packaged PE files, writes a SHA-256 manifest, and publishes only after verification.
+- Added `docs/WINDOWS-RELEASE-0.1.1.md` and updated `INSTALLATION.md` / `SECURITY.md`. `.pfx` and `.p12` files are excluded from Git.
+- The user has no certificate yet. Therefore the signed release workflow cannot be run, and no claim is made that a signed installer exists. The workflow requires GitHub Environment secrets `FAMILYGUARD_SIGNING_PFX_BASE64` and `FAMILYGUARD_SIGNING_PFX_PASSWORD` in the protected `release-signing` environment.
+- Windows 10/11 client installation and runtime acceptance remain pending. CI on a hosted Windows runner is not treated as proof of client-edition compatibility. SmartScreen/Defender remain enabled; a valid signature may still show an initial reputation warning.
+- Validation after these changes: `npm run typecheck` passed; `npm test` passed (7/7); `npm run build` passed; `actionlint` reported zero errors for both workflows. A signed packaging run was intentionally not attempted without a certificate, and no 0.1.1 installer has been generated.

@@ -1,6 +1,6 @@
 {
   "name": "familyguard-dz",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "FamilyGuard DZ Windows-first parental control desktop application",
   "main": "dist/main/index.js",
@@ -55,7 +55,18 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "forceCodeSigning": true,
+      "signExts": [
+        ".dll",
+        ".node"
+      ],
+      "signtoolOptions": {
+        "signingHashAlgorithms": [
+          "sha256"
+        ],
+        "rfc3161TimeStampServer": "http://timestamp.digicert.com"
+      }
     },
     "nsis": {
       "oneClick": false,

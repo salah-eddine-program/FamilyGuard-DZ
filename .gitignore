@@ -12,3 +12,7 @@ release/
 Thumbs.db
 
 *.tsbuildinfo
+
+# Windows code-signing keys must never be committed
+*.pfx
+*.p12
