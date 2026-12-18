@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+*.tsbuildinfo
