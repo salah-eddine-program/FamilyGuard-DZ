@@ -9,6 +9,8 @@
 - `tests/auth.test.ts`, `tests/architecture.test.ts`: SQLite/account and Electron-boundary tests.
 - `package.json` / `package-lock.json`: Electron 45, native dependency rebuild scripts and updated build tooling. `better-sqlite3` was upgraded to 13.2.0 to support the Electron 45 ABI.
 - `docs/ARCHITECTURE.md` revised to distinguish implemented tables/channels from planned ones.
+- `.github/workflows/windows-installer.yml`: Windows x64 workflow for type-checking, tests, application build, NSIS packaging, and setup-artifact upload.
+- `INSTALLATION.md`: documents the CI artifact route and distinguishes packaging success from manual Windows acceptance testing.
 
 ## Functions working
 - The first household administrator can register locally; the current implementation intentionally permits one administrator account per local installation.
@@ -23,10 +25,10 @@
 - `npm run build`: passed; output includes Electron main and preload bundles plus current Vite renderer files.
 - `npx electron-rebuild -f -w better-sqlite3,argon2`: passed against Electron 45 after the SQLite driver upgrade. The test pre-script restores native modules to the host Node ABI, and the tests pass afterward.
 - `npm audit`: 1 high and 12 moderate advisories remain in the development/build dependency tree (`tar` is the high item); production dependencies report 0 vulnerabilities. A forced `tar` 8 override was tested but broke node-gyp's streaming extraction path, so it was removed. Resolve this toolchain advisory before a production release.
-- A Windows NSIS build was attempted twice. Electron Builder stages the Windows app, then exits because Wine is missing. No validated setup installer is delivered.
+- A Windows x64 GitHub Actions build was started for this installer. Confirm its final result and inspect the uploaded `.exe` before treating the installer as delivered. Linux NSIS packaging is not used because Wine is unavailable.
 
 ## Remaining problems
-Password reset, second parent account, role-based permissions, data backup, household profiles, device discovery/assignment, reports, scheduled limits, website rules, notifications, remote access, ZTE adapter, and a real gateway are not implemented. SQLite data-at-rest encryption is not implemented. The Electron UI has not been manually smoke-tested on Windows; the installer is not yet validated. The router model and firmware are unknown.
+Password reset, second parent account, role-based permissions, data backup, household profiles, device discovery/assignment, reports, scheduled limits, website rules, notifications, remote access, ZTE adapter, and a real gateway are not implemented. SQLite data-at-rest encryption is not implemented. The Electron UI and installer have not been manually smoke-tested on Windows. The router model and firmware are unknown.
 
 ## Next step
 Implement family profile and device data model plus truthful local network/gateway discovery contracts. Do not claim network controls until a compatible authorized gateway confirms enforcement. Resolve the remaining moderate packaging advisories before a production release.
