@@ -1,6 +1,6 @@
 # FamilyGuard DZ — setup and Windows installer
 
-> **Status:** A Windows x64 NSIS installer is built by GitHub Actions. A successful CI build confirms packaging, but does not replace manual installation and runtime testing on Windows 10/11.
+> **Status:** The Windows x64 NSIS build completed successfully in GitHub Actions. The installer is available locally at `release/FamilyGuard DZ Setup 0.1.0.exe`; manual installation and runtime testing on Windows 10/11 remain outstanding.
 
 ## Windows development prerequisites
 
@@ -25,7 +25,7 @@ npm install
 npm run desktop:build
 ```
 
-Electron Builder is configured for an NSIS installer that permits choosing the install directory and creates Start Menu/Desktop shortcuts. The expected artifact is `release/FamilyGuard DZ Setup 0.1.0.exe`. The repository workflow `.github/workflows/windows-installer.yml` performs type-checking, tests, app build, packaging, then uploads the setup file as a 30-day GitHub Actions artifact. Open the latest **Windows installer** run in the repository's Actions tab to download it. Signing and the app icon are still pending. Before a production release, verify installation, first-run registration, login, app launch after reboot, database persistence, uninstall behavior, and a clean reinstall on Windows 10 and Windows 11.
+Electron Builder is configured for an NSIS installer that permits choosing the install directory and creates Start Menu/Desktop shortcuts. The repository workflow `.github/workflows/windows-installer.yml` performs type-checking, tests, app build, packaging, then uploads the setup file as a 30-day GitHub Actions artifact. Successful build: [Actions run 50191778135](https://github.com/salah-eddine-program/FamilyGuard-DZ/actions/runs/50191778135). SHA-256: `599757f7d7b9ef0ebf4e870f09a0fdcf5ebd2d3cbeda454998df86b9bddaa763`. Electron Builder logged an x64 NSIS target; the installer launcher itself is a PE32 NSIS bootstrapper. The application was not manually smoke-tested on Windows. Signing and the app icon are pending. Before production release, verify installation, first-run registration, login, app launch after reboot, database persistence, uninstall behavior, and a clean reinstall on Windows 10 and Windows 11.
 
 ## Build verification limits
 
